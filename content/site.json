@@ -8,7 +8,7 @@
     "siteUrl": "https://ttgenproject.github.io/safeproof-zkp/",
     "indexable": true,
     "description": "SafeProof lets a person report harassment and show that they are one of several distinct, real reporters, without revealing their identity or evidence. It uses OPRF-blinded identifiers, nullifiers and threshold zero-knowledge proofs.",
-    "image": "content/media/teaser.svg",
+    "image": "content/media/architecture.png",
     "keywords": [
       "zero-knowledge proofs",
       "harassment reporting",
@@ -60,8 +60,8 @@
     ],
     "affiliationLine": [],
     "teaser": {
-      "src": "content/media/teaser.svg",
-      "alt": "Four anonymous reporters in different contexts file against one blinded tag. The ledger holds only nullifiers, commitments and coarse times and rejects a duplicate. A threshold proof tells the intermediary only that at least four distinct people reported.",
+      "src": "content/media/architecture.svg",
+      "alt": "SafeProof architecture. The reporter keeps the evidence on their device and files a proof that they are one real, registered person. The ledger checks it, blocks duplicates and records it. When enough distinct people have reported the same target, a threshold proof tells the intermediary the count only, and the intermediary can send a consent-based invitation.",
       "caption": ""
     }
   },
