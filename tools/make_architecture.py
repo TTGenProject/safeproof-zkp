@@ -16,7 +16,7 @@ from flowstyle import *  # noqa: E402,F401,F403
 
 flowstyle.SUBPX = 15
 OUT = os.path.join(os.path.dirname(HERE), "content", "media", "architecture.drawio")
-fl = Flow("safeproof-architecture", 1900, 980)
+fl = Flow("safeproof-architecture", 1900, 1040)
 a = fl.arrow
 
 ID_CARD = svg('<rect x="3" y="12" width="58" height="40" rx="6" fill="#fff" stroke="#374151" stroke-width="3.5"/>'
@@ -38,8 +38,8 @@ S = 76
 # ------------------------------------------------------------------ system planes (same width, every plane filled)
 PX = 300
 fl.band(PX, 20, 1555, 320, "#e6dcf5")      # ledger
-fl.band(PX, 360, 1015, 190, "#d6e6fb")     # services
-fl.band(PX, 568, 1015, 392, "#fbe0e0")     # device
+fl.band(PX, 360, 1555, 190, "#d6e6fb")     # services
+fl.band(PX, 568, 1555, 392, "#fbe0e0")     # device
 # plane names with an icon, inside each plane at the bottom left
 for txt, top, bottom, img in (("Ledger", 20, 340, AZ + "other/Confidential_Ledger.svg"), ("Services", 360, 550, AZ + "containers/Kubernetes_Services.svg"), ("Device", 568, 960, PHONE)):
     fl.icon(img, 368, bottom - 92, 48)
@@ -68,6 +68,11 @@ item(AZ + "ai_machine_learning/Cognitive_Services_Decisions.svg", X[3], 30, "Thr
 # services
 item(BADGE, X[0], 385, "Credential issuer", "checks personhood")
 item(AZ + "security/Key_Vaults.svg", X[1], 430, "Key service", "blinds the target", pos="above")
+# callouts on the right of the lower layers (one short message each)
+item(EYE_OFF, 1530, 405, "", "", 70, 10)
+fl.label("<b>Sees blinded tags</b>" + sub("and proofs, never names"), 1585, 408, 250, 62, size=21, bold=False, align="left")
+item(PHONE, 1530, 730, "", "", 70, 10)
+fl.label("<b>Evidence stays here</b>" + sub("only proofs leave the device"), 1585, 733, 250, 62, size=21, bold=False, align="left")
 # device rows
 RY = (585, 705, 825)
 SZ = 60
@@ -122,9 +127,9 @@ fl.step(7, 210, 215)
 
 # legend (left column, under the actors)
 for i, (col, txt, dash, w) in enumerate(((BLUE, "Reporter acts", False, 5), (GREEN, "Private data", False, 4), (ORANGE, "Proof and count", False, 5), (GREY, "Check, consent", True, 3))):
-    y = 760 + i * 50
-    fl.arrow(1470, y, 1530, y, col, w, dashed=dash)
-    fl.label(txt, 1544, y - 17, 230, 34, size=22, align="left", track=False)
+    x = 330 + i * 420
+    fl.arrow(x, 1000, x + 60, 1000, col, w, dashed=dash)
+    fl.label(txt, x + 74, 983, 250, 34, size=22, align="left", track=False)
 
 fl.check()
 fl.write(OUT)
