@@ -14,9 +14,9 @@ The intermediary (HR, trust & safety, or an NGO) learns only that the threshold 
 
 ![SafeProof architecture](content/media/architecture.svg)
 
-1. **Blinded target.** `tag = OPRF_k(identifier)`. The ledger never stores the accused's identifier, so it cannot be searched by name.
-2. **Evidence commitment.** `c = Commit(evidence, r)`. Evidence stays on the device. The commitment proves the evidence existed by time `t`, not that it is true.
-3. **Nullifier.** `nullifier = PRF_s(tag)`. This allows one report per person per target, and the same person's reports against different targets can't be linked. A ZK proof shows registry membership, correct derivation, and binding to `c`.
+1. **Blinded target.** A key service helps turn the identifier into an opaque tag. The ledger never stores the accused's identifier, so it cannot be searched by name.
+2. **Evidence commitment.** The device publishes a salted commitment. Evidence stays on the device. The commitment proves the evidence existed by a given time, not that it is true.
+3. **Nullifier.** The reporter derives a nullifier from a secret and the tag. This allows one report per person per target, and the same person's reports against different targets can't be linked. A ZK proof shows registry membership, correct derivation, and binding to `c`.
 4. **Threshold proof.** Once `k` distinct nullifiers exist under one tag, an aggregate proof reveals only the count. The design uses either a recursive proof or a `k`-of-`n` escrow.
 
 ## Limits
