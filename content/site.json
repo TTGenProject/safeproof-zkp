@@ -60,7 +60,7 @@
     ],
     "affiliationLine": [],
     "teaser": {
-      "src": "content/media/architecture.svg?v=3",
+      "src": "content/media/architecture.svg?v=4",
       "alt": "SafeProof architecture. The reporter keeps the evidence on their device and files a proof that they are one real, registered person. The ledger checks it, blocks duplicates and records it. When enough distinct people have reported the same target, a threshold proof tells the intermediary the count only, and the intermediary can send a consent-based invitation.",
       "caption": ""
     }

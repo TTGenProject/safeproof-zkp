@@ -12,7 +12,7 @@ The intermediary (HR, trust & safety, or an NGO) learns only that the threshold 
 
 ## Protocol
 
-![SafeProof architecture](content/media/architecture.svg)
+![SafeProof architecture: the reporter and the intermediary on the left; the device, the services and the ledger on the right, with the report, the check and the count only flows](content/media/architecture.png)
 
 1. **Blinded target.** A key service helps turn the identifier into an opaque tag. The ledger never stores the accused's identifier, so it cannot be searched by name.
 2. **Evidence commitment.** The device publishes a salted commitment. Evidence stays on the device. The commitment proves the evidence existed by a given time, not that it is true.
