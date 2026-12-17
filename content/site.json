@@ -119,7 +119,7 @@
         {
           "kind": "figure",
           "src": "content/media/architecture.svg",
-          "alt": "SafeProof architecture. The accused identifier is blinded into a tag, from which the reporter derives a nullifier. Evidence is committed with a salt and stays on the device. The report proof is posted to the ledger's nullifier set and commitment log. A threshold proof over k distinct nullifiers reveals only the count to an intermediary, who can send a consent-based invitation."
+          "alt": "SafeProof architecture. Actors stand on the left: the reporter, who keeps the evidence, and the intermediary (HR, Title IX or an NGO). On the reporter's device, the accused identifier is blinded with a key service, the evidence is committed and stays on the device, and the reporter's credential gives a nullifier that allows one report per target. These feed one report proof, which is sent to the ledger. The ledger contract checks it against the registry of registered people, records the nullifier and the commitment, and, once enough distinct reporters exist, produces a threshold proof that tells the intermediary the count only. The intermediary can then send a consent-based invitation to the reporter."
         },
         {
           "kind": "figure",
